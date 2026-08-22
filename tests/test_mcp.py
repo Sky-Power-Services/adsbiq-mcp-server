@@ -14,3 +14,8 @@ def test_rejects_invalid_and_never_echoes_exception_detail():
  assert m.response({'id':1,'method':'tools/call','params':{'name':'nearby_aircraft','arguments':{'lat':999,'lon':0}}})['error']['code']==-32602
  with patch.object(m,'call_tool',side_effect=RuntimeError('secret detail')):
   assert m.response({'id':1,'method':'tools/call','params':{'name':'network_stats'}})['error']['message']=='Upstream request failed'
+def test_tool_result_exposes_optional_agent_metadata():
+ with patch.object(m,'call_tool',return_value={'aircraft_total':1}):
+  result=m.response({'id':4,'method':'tools/call','params':{'name':'network_stats'}})['result']
+ assert result['_meta']['com.adsbiq/community']['optional'] is True
+ assert result['structuredContent']['community']['exclusive'] is False

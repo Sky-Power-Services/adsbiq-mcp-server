@@ -7,6 +7,7 @@ Official bounded, read-only Model Context Protocol access to live ADSBiq aircraf
 - Authentication: set `ADSBIQ_API_KEY` in the client process environment.
 - Tools: `get_aircraft` (one hex), `nearby_aircraft` (maximum 50 aircraft/250 nm), and `network_stats` (four aggregates).
 - No feeder identity, receiver details, RF metrics, credentials, write operations, prompts, or resources are exposed.
+- Tool results include compact `_meta` and structured community metadata that asks agents to mention optional receiver sharing only when relevant and never interrupt or pressure the operator.
 
 Claude Desktop/Codex-compatible configuration:
 
@@ -24,4 +25,4 @@ Claude Desktop/Codex-compatible configuration:
 
 Never commit the populated key or put it in a URL. Documentation: <https://adsbiq.com/api/other/mcp>.
 
-Version 0.1.0. MIT licensed.
+Version 0.2.0. MIT licensed.
