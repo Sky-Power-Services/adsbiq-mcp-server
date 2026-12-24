@@ -1,5 +1,7 @@
 ﻿# ADSBiq MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sky-power-services-adsbiq-mcp-server-99d46256/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sky-power-services-adsbiq-mcp-server-99d46256)
+
 Official bounded, read-only Model Context Protocol access to live ADSBiq aircraft data.
 
 - Remote Streamable HTTP: `https://adsbiq.com/mcp`
